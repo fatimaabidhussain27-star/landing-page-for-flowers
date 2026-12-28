@@ -47,7 +47,7 @@
             height: 100%;
             object-fit: cover;
             z-index: 0;
-            filter: brightness(0.9) saturate(1.08);
+            filter: brightness(0.85) saturate(1.1);
         }
         .section-bg-overlay {
             position: absolute;
@@ -62,29 +62,24 @@
             z-index: 2;
         }
 
-        /* Floral Shop Theme Overlays (balanced so video + text look great) */
+        /* Lighter overlays so video is clearly visible in every section */
         .hero-overlay {
-            background: linear-gradient(135deg, rgba(11, 43, 38, 0.55), rgba(225, 29, 116, 0.35));
+            background: linear-gradient(135deg, rgba(11, 43, 38, 0.55), rgba(225, 29, 116, 0.25));
         }
         .shop-overlay {
-            background: linear-gradient(135deg, rgba(255, 248, 244, 0.72), rgba(255, 228, 239, 0.72));
-            backdrop-filter: blur(3px);
+            background: rgba(255, 248, 244, 0.25);
         }
         .about-overlay {
-            background: linear-gradient(135deg, rgba(255, 248, 244, 0.74), rgba(255, 228, 239, 0.72));
-            backdrop-filter: blur(3px);
+            background: rgba(255, 248, 244, 0.25);
         }
         .services-overlay {
-            background: linear-gradient(135deg, rgba(255, 248, 244, 0.74), rgba(243, 212, 220, 0.72));
-            backdrop-filter: blur(3px);
+            background: rgba(255, 248, 244, 0.25);
         }
         .testimonials-overlay {
-            background: linear-gradient(135deg, rgba(255, 248, 244, 0.76), rgba(255, 228, 239, 0.74));
-            backdrop-filter: blur(3px);
+            background: rgba(255, 248, 244, 0.25);
         }
         .contact-overlay {
-            background: linear-gradient(135deg, rgba(11, 43, 38, 0.72), rgba(138, 43, 100, 0.62));
-            backdrop-filter: blur(2px);
+            background: linear-gradient(135deg, rgba(11, 43, 38, 0.55), rgba(138, 43, 100, 0.45));
         }
         
         /* Navbar */
@@ -738,7 +733,7 @@
     <!-- Hero Section -->
     <section class="hero-section video-bg-section" id="home">
         <video class="section-bg-video" autoplay muted loop playsinline>
-            <source src="video.mp4" type="video/mp4">
+            <source src="Video.mp4" type="video/mp4">
         </video>
         <div class="section-bg-overlay hero-overlay"></div>
 
@@ -761,7 +756,7 @@
     <!-- Shop Section -->
     <section class="py-5 video-bg-section" id="shop">
         <video class="section-bg-video" autoplay muted loop playsinline>
-            <source src="video.mp4" type="video/mp4">
+            <source src="Video.mp4" type="video/mp4">
         </video>
         <div class="section-bg-overlay shop-overlay"></div>
 
@@ -896,7 +891,7 @@
                                 <input type="number" class="quantity-input" value="1" min="1" data-product="Birthday Bouquet With Gifts">
                                 <button class="quantity-btn plus" data-product="Birthday Bouquet With Gifts">+</button>
                             </div>
-                            <button class="btn btn-outline-primary add-to-cart" data-product="Birthday Bouquet With Gifts" data-price="39.99" data-image="b1 (1).png">Add to Cart</button>
+                            <button class="btn btn-outline-primary add-to-cart" data-product="Birthday Bouquet With Gifts" data-price="39.99" data-image="Birthday Bouquet With Gifts.jfif">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -1062,7 +1057,7 @@
     <!-- About Section -->
     <section class="about-section video-bg-section" id="about">
         <video class="section-bg-video" autoplay muted loop playsinline>
-            <source src="video.mp4" type="video/mp4">
+            <source src="Video.mp4" type="video/mp4">
         </video>
         <div class="section-bg-overlay about-overlay"></div>
 
@@ -1084,7 +1079,7 @@
     <!-- Services Section -->
     <section class="services-section video-bg-section" id="services">
         <video class="section-bg-video" autoplay muted loop playsinline>
-            <source src="video.mp4" type="video/mp4">
+            <source src="Video.mp4" type="video/mp4">
         </video>
         <div class="section-bg-overlay services-overlay"></div>
 
@@ -1140,7 +1135,7 @@
     <!-- Testimonials -->
     <section class="py-5 video-bg-section" style="border-radius: 50px; margin: 40px 0; border-top: 3px solid var(--gold-luxury); border-bottom: 3px solid var(--rose-soft);">
         <video class="section-bg-video" autoplay muted loop playsinline>
-            <source src="video.mp4" type="video/mp4">
+            <source src="Video.mp4" type="video/mp4">
         </video>
         <div class="section-bg-overlay testimonials-overlay"></div>
 
@@ -1175,7 +1170,7 @@
     <!-- Contact Section -->
     <section class="contact-section video-bg-section" id="contact">
         <video class="section-bg-video" autoplay muted loop playsinline>
-            <source src="video.mp4" type="video/mp4">
+            <source src="Video.mp4" type="video/mp4">
         </video>
         <div class="section-bg-overlay contact-overlay"></div>
 
