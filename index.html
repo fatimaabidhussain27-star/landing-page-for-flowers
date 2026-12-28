@@ -3,153 +3,242 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- ADD SEO META TAGS -->
     <meta name="description" content="Blossom & Petal - Luxury florist offering fresh roses, lilies, daisies, carnations, tulips and seasonal flowers. Wedding bouquets, birthday arrangements, sympathy flowers with same-day delivery.">
     <meta name="keywords" content="flowers, floral arrangements, roses, lilies, daisies, carnations, tulips, wedding flowers, birthday flowers, sympathy flowers, flower delivery, types of flowers">
     <title>Blossom & Petal | Luxury Florist - Fresh Flowers & Bouquets</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --soft-pink: #f8e1e7;
-            --light-pink: #f3d4dc;
-            --medium-pink: #e8b4c9;
-            --soft-purple: #d9c6ef;
-            --light-purple: #c9b3e6;
-            --medium-purple: #b19cd9;
-            --soft-green: #d1e8d9;
-            --light-green: #b8d8c5;
-            --text-dark: #5a4a6a;
-            --text-light: #7a6a8a;
+            --emerald-deep: #0b2b26;
+            --emerald: #12453d;
+            --emerald-light: #1b6357;
+            --rose-vibrant: #e11d74;
+            --rose-soft: #ff5fa2;
+            --rose-blush: #ffe4ef;
+            --gold-luxury: #f5b942;
+            --gold-soft: #ffd97d;
+            --text-dark: #1c2a27;
+            --text-muted: #5b6d69;
         }
         
         body {
-            font-family: 'Georgia', serif;
-            background-color: #fff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--emerald-deep);
             color: var(--text-dark);
             overflow-x: hidden;
         }
-        
-         .navbar {
-           background: linear-gradient(135deg, var(--soft-purple), var(--soft-pink));
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
+
+        h1, h2, h3, h4, h5, .navbar-brand, .section-title {
+            font-family: 'Playfair Display', serif;
         }
-        
-        .navbar.scrolled {
-           background: linear-gradient(135deg, var(--soft-purple), var(--soft-pink));
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-        }
-        
-        .navbar-brand {
-            font-weight: bold;
-            font-size: 28px;
-            color: var(--text-dark) !important;
-            letter-spacing: 1px;
-        }
-        
-        .nav-link {
-            color: var(--text-dark) !important;
-            font-weight: 500;
-            margin: 0 10px;
-            transition: color 0.3s ease;
-        }
-        
-        .nav-link:hover {
-            color:  rgba(245, 134, 255, 0.98) !important;
-        }
-        
-        .hero-section {
-            background: linear-gradient(135deg, var(--soft-pink), var(--soft-purple));
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
+
+        /* Universal Section Video Background */
+        .video-bg-section {
             position: relative;
             overflow: hidden;
         }
-        
-        .hero-section::before {
-            content: '';
+        .section-bg-video {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: url('data:image/svg+xml;utf8,<svg xmlns="BANER.png" viewBox="0 0 100 100" width="100" height="100" opacity="0.05"><path d="M30,30 Q50,10 70,30 T90,50 T70,70 T50,90 T30,70 T10,50 T30,30 Z" fill="%235a4a6a"/></svg>');
+            object-fit: cover;
+            z-index: 0;
+        }
+        .section-bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .section-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Light, non-blocking overlays so video is visible and text is readable */
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(11,43,38,0.35), rgba(225,29,116,0.2));
+        }
+        .shop-overlay {
+            background: rgba(255, 251, 247, 0.35);
+        }
+        .about-overlay {
+            background: linear-gradient(135deg, rgba(244,251,249,0.35), rgba(255,228,239,0.35));
+        }
+        .services-overlay {
+            background: rgba(255, 251, 247, 0.38);
+        }
+        .testimonials-overlay {
+            background: linear-gradient(135deg, rgba(244,251,249,0.35), rgba(255,228,239,0.35));
+        }
+        .contact-overlay {
+            background: linear-gradient(135deg, rgba(11,43,38,0.45), rgba(42,20,56,0.4));
         }
         
-        .hero-content {
-            z-index: 2;
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, rgba(11,43,38,0.9), rgba(18,69,61,0.85));
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+            padding: 14px 0;
+            border-bottom: 2px solid var(--gold-luxury);
+        }
+        
+        .navbar.scrolled {
+            box-shadow: 0 8px 30px rgba(11, 43, 38, 0.4);
+            padding: 10px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 28px;
+            color: #fff !important;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-brand i { color: var(--gold-luxury); }
+        
+        .nav-link {
+            color: #e8f5f1 !important;
+            font-weight: 600;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--gold-luxury) !important;
+            transform: translateY(-2px);
+        }
+        
+        /* Hero */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 90px;
         }
         
         .hero-title {
-            font-size: 3.5rem;
-            font-weight: bold;
-            color: var(--text-dark);
+            font-size: 3.8rem;
+            font-weight: 800;
             margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, #ffffff, var(--gold-soft), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            line-height: 1.15;
         }
         
         .hero-subtitle {
-            font-size: 1.2rem;
-            color: var(--text-light);
+            font-size: 1.25rem;
+            color: #f4fbf9;
             margin-bottom: 2rem;
             max-width: 600px;
+            line-height: 1.7;
         }
         
         .btn-primary {
-            background: linear-gradient(135deg, var(--medium-pink), var(--medium-purple));
+            background: linear-gradient(135deg, var(--rose-vibrant), var(--gold-luxury));
             border: none;
-            padding: 12px 30px;
-            border-radius: 30px;
-            font-weight: 600;
+            padding: 14px 34px;
+            border-radius: 50px;
+            font-weight: 700;
+            color: #fff;
             transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(225, 29, 116, 0.4);
         }
         
         .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(177, 156, 217, 0.3);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 14px 35px rgba(245, 185, 66, 0.5);
+            color: #fff;
         }
         
+        .btn-outline-primary {
+            color: var(--emerald);
+            border: 2px solid var(--emerald);
+            border-radius: 50px;
+            padding: 8px 22px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+        
+        .btn-outline-primary:hover {
+            background: linear-gradient(135deg, var(--emerald), var(--emerald-light));
+            color: #fff;
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(18, 69, 61, 0.3);
+        }
+
+        .hero-section .btn-outline-primary {
+            color: #fff;
+            border-color: var(--gold-soft);
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-section .btn-outline-primary:hover {
+            background: var(--gold-luxury);
+            color: var(--emerald-deep);
+            border-color: var(--gold-luxury);
+        }
+        
+        /* Section Titles */
         .section-title {
             text-align: center;
             margin: 80px 0 50px;
-            font-weight: bold;
-            color: var(--text-dark);
+            font-weight: 800;
+            color: var(--emerald-deep);
             position: relative;
         }
         
         .section-title:after {
             content: '';
             display: block;
-            width: 80px;
-            height: 3px;
-            background: linear-gradient(to right, var(--medium-pink), var(--medium-purple));
-            margin: 15px auto;
+            width: 90px;
+            height: 4px;
+            border-radius: 2px;
+            background: linear-gradient(to right, var(--rose-vibrant), var(--gold-luxury));
+            margin: 18px auto 0;
         }
         
+        /* Product Cards */
         .card {
-            border: none;
-            border-radius: 15px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(18, 69, 61, 0.1);
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
             overflow: hidden;
             margin-bottom: 30px;
             height: 100%;
+            background: #fff;
+            box-shadow: 0 8px 25px rgba(11, 43, 38, 0.06);
         }
         
         .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(-12px);
+            box-shadow: 0 22px 45px rgba(225, 29, 116, 0.16);
+            border-color: var(--rose-soft);
         }
         
         .card-img-top {
-            height: 390px;
+            height: 370px;
             object-fit: cover;
-            transition: transform 0.5s ease;
+            transition: transform 0.6s ease;
         }
         
-        .card:hover .card-img-top {
-            transform: scale(1.05);
-        }
+        .card:hover .card-img-top { transform: scale(1.08); }
         
         .card-body {
             padding: 25px;
@@ -158,31 +247,24 @@
         }
         
         .card-title {
-            color: var(--text-dark);
-            font-weight: bold;
-            margin-bottom: 15px;
+            color: var(--emerald-deep);
+            font-weight: 700;
+            margin-bottom: 12px;
         }
+
+        .star-rating {
+            color: var(--gold-luxury);
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .rating-count { color: var(--text-muted); margin-left: 5px; }
         
         .price {
-            color: var(--medium-purple);
-            font-weight: bold;
-            font-size: 1.2rem;
+            color: var(--rose-vibrant);
+            font-weight: 800;
+            font-size: 1.35rem;
             margin-bottom: 15px;
-        }
-        
-        .btn-outline-primary {
-            color: var(--medium-purple);
-            border-color: var(--medium-purple);
-            border-radius: 30px;
-            padding: 8px 20px;
-            transition: all 0.3s ease;
-            margin-top: auto;
-        }
-        
-        .btn-outline-primary:hover {
-            background-color: var(--medium-purple);
-            color: white;
-            transform: translateY(-2px);
         }
         
         .quantity-controls {
@@ -193,547 +275,363 @@
         }
         
         .quantity-btn {
-            width: 35px;
-            height: 35px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            background: var(--soft-pink);
-            border: none;
+            background: var(--rose-blush);
+            border: 1px solid var(--rose-soft);
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: bold;
-            color: var(--text-dark);
+            color: var(--rose-vibrant);
             transition: all 0.3s ease;
         }
         
         .quantity-btn:hover {
-            background: var(--medium-pink);
+            background: var(--rose-vibrant);
+            color: #fff;
+            transform: scale(1.1);
         }
         
         .quantity-input {
-            width: 50px;
+            width: 55px;
             text-align: center;
-            border: 1px solid var(--soft-purple);
-            border-radius: 5px;
+            border: 1px solid #e2ddd8;
+            border-radius: 8px;
             margin: 0 10px;
-            padding: 5px;
+            padding: 6px;
+            font-weight: 700;
+            color: var(--emerald-deep);
         }
         
-        .filter-section {
-            background: var(--soft-pink);
-            padding: 30px;
-            border-radius: 15px;
-            margin-bottom: 40px;
-        }
-        
-        .filter-title {
-            font-weight: bold;
-            margin-bottom: 20px;
-            color: var(--text-dark);
-        }
-        
-        .filter-option {
-            margin-bottom: 15px;
-        }
-        
-        .filter-option label {
-            margin-left: 10px;
-            color: var(--text-dark);
-        }
-        
+        /* Cart Sidebar */
         .cart-sidebar {
             position: fixed;
             top: 0;
-            right: -400px;
+            right: -420px;
             width: 380px;
             height: 100vh;
-            background: rgb(255, 255, 255);
-            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            background: #fff;
+            box-shadow: -8px 0 35px rgba(11, 43, 38, 0.25);
             z-index: 1050;
-            transition: right 0.3s ease;
-            padding: 20px;
+            transition: right 0.35s ease;
+            padding: 25px;
             overflow-y: auto;
+            border-left: 4px solid var(--rose-vibrant);
         }
         
-        .cart-sidebar.open {
-            right: 0;
-        }
+        .cart-sidebar.open { right: 0; }
         
         .cart-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(11, 43, 38, 0.65);
+            backdrop-filter: blur(4px);
             z-index: 1040;
             display: none;
         }
         
-        .cart-overlay.active {
-            display: block;
-        }
+        .cart-overlay.active { display: block; }
         
         .cart-item {
             display: flex;
             align-items: center;
             padding: 15px 0;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid #f0ebe6;
         }
         
         .cart-item-img {
-            width: 70px;
-            height: 70px;
-            object-fit: cover;
-            border-radius: 10px;
-            margin-right: 15px;
+            width: 70px; height: 70px; object-fit: cover;
+            border-radius: 12px; margin-right: 15px;
+            border: 2px solid var(--gold-soft);
         }
         
-        .cart-item-details {
-            flex: 1;
-        }
-        
-        .cart-item-title {
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-        
-        .cart-item-price {
-            color: var(--medium-purple);
-            font-weight: bold;
-        }
+        .cart-item-details { flex: 1; }
+        .cart-item-title { font-weight: 700; color: var(--emerald-deep); margin-bottom: 5px; }
+        .cart-item-price { color: var(--rose-vibrant); font-weight: 700; }
         
         .remove-item {
-            background: none;
-            border: none;
-            color: #ff6b6b;
-            cursor: pointer;
-            font-size: 1.2rem;
+            background: none; border: none;
+            color: #e11d48; cursor: pointer; font-size: 1.2rem;
         }
         
         .cart-total {
-            font-weight: bold;
-            font-size: 1.3rem;
-            margin: 20px 0;
-            text-align: center;
-            color: var(--text-dark);
+            font-weight: 800; font-size: 1.35rem;
+            margin: 20px 0; text-align: center;
+            color: var(--emerald-deep);
+            padding-top: 15px;
+            border-top: 2px dashed #e2ddd8;
         }
         
-        .checkout-btn {
-            width: 100%;
-            padding: 12px;
-            font-weight: bold;
-        }
+        .checkout-btn { width: 100%; padding: 12px; font-weight: 700; }
         
-        .empty-cart {
-            text-align: center;
-            padding: 40px 0;
-            color: var(--text-light);
-        }
-        
-        .empty-cart i {
-            font-size: 3rem;
-            margin-bottom: 15px;
-            color: var(--soft-purple);
-        }
+        .empty-cart { text-align: center; padding: 50px 0; color: var(--text-muted); }
+        .empty-cart i { font-size: 3.5rem; margin-bottom: 15px; color: var(--rose-soft); }
         
         .cart-badge {
-            background: var(--medium-pink);
-            color: white;
+            background: var(--gold-luxury);
+            color: var(--emerald-deep);
             border-radius: 50%;
-            width: 20px;
-            height: 20px;
-            font-size: 0.8rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: absolute;
-            top: -5px;
-            right: -5px;
+            width: 20px; height: 20px;
+            font-size: 0.75rem; font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+            position: absolute; top: -5px; right: -5px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
         }
         
-        .cart-icon-container {
-            position: relative;
-            display: inline-block;
-        }
+        .cart-icon-container { position: relative; display: inline-block; }
         
+        /* Custom Alert */
         .custom-alert {
             position: fixed;
-            top: 100px;
-            right: 20px;
+            top: 95px; right: 20px;
             z-index: 9999;
-            min-width: 300px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            min-width: 320px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(11, 43, 38, 0.3);
             display: none;
-            animation: slideInRight 0.5s ease;
+            animation: slideInRight 0.45s ease;
+            border: none;
         }
         
         @keyframes slideInRight {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
+            from { transform: translateX(110%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
         }
         
         .alert-success {
-            background: linear-gradient(135deg, var(--soft-green), #c8e6c9);
-            color: #2e7d32;
-            border: none;
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+            border-left: 6px solid #10b981;
         }
         
         .alert-info {
-            background: linear-gradient(135deg, var(--soft-purple), #e1bee7);
-            color: var(--text-dark);
-            border: none;
+            background: linear-gradient(135deg, #fff1f5, #ffe4ef);
+            color: var(--emerald-deep);
+            border-left: 6px solid var(--rose-vibrant);
+        }
+
+        .alert-warning {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #92400e;
+            border-left: 6px solid #f59e0b;
         }
         
         .alert-close {
-            background: none;
-            border: none;
-            font-size: 1.2rem;
-            color: inherit;
-            opacity: 0.7;
-            cursor: pointer;
+            background: none; border: none;
+            font-size: 1.2rem; color: inherit;
+            opacity: 0.7; cursor: pointer;
         }
         
-        .alert-close:hover {
-            opacity: 1;
-        }
+        .alert-close:hover { opacity: 1; }
         
+        /* About & Services */
         .about-section {
-            background: linear-gradient(135deg, var(--soft-green), var(--soft-pink));
             padding: 100px 0;
-            border-radius: 0 0 50px 50px;
+            border-radius: 50px;
+            margin: 40px 0;
+            border-top: 3px solid var(--gold-luxury);
+            border-bottom: 3px solid var(--rose-soft);
         }
         
         .testimonial-card {
-            background: white;
-            border-radius: 15px;
+            background: #fff;
+            border-radius: 18px;
             padding: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 12px 35px rgba(11, 43, 38, 0.08);
             margin: 15px;
+            border-top: 4px solid var(--rose-vibrant);
+            transition: transform 0.3s ease;
         }
+
+        .testimonial-card:hover { transform: translateY(-6px); }
         
         .testimonial-text {
             font-style: italic;
-            color: var(--text-light);
+            color: var(--text-muted);
             margin-bottom: 20px;
         }
         
-        .client-name {
-            font-weight: bold;
-            color: var(--text-dark);
-        }
+        .client-name { font-weight: 700; color: var(--emerald-deep); }
+        .client-position { color: var(--rose-vibrant); font-size: 0.9rem; font-weight: 600; }
         
-        .client-position {
-            color: var(--text-light);
-            font-size: 0.9rem;
-        }
-        
-        .services-section {
-            padding: 100px 0;
-        }
+        .services-section { padding: 90px 0; }
         
         .service-item {
             text-align: center;
-            padding: 30px 20px;
-            border-radius: 15px;
-            transition: all 0.3s ease;
+            padding: 35px 25px;
+            border-radius: 20px;
+            transition: all 0.35s ease;
             margin-bottom: 30px;
+            background: #fff;
+            border: 1px solid rgba(18, 69, 61, 0.08);
+            box-shadow: 0 6px 20px rgba(11, 43, 38, 0.04);
         }
         
         .service-item:hover {
-            background: white;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            transform: translateY(-5px);
+            box-shadow: 0 18px 40px rgba(225, 29, 116, 0.14);
+            transform: translateY(-8px);
+            border-color: var(--gold-luxury);
         }
         
-        .service-icon {
-            font-size: 2.5rem;
-            color: var(--medium-purple);
-            margin-bottom: 20px;
+        .feature-icon {
+            width: 74px; height: 74px;
+            background: linear-gradient(135deg, var(--emerald-deep), var(--rose-vibrant));
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 22px;
+            font-size: 1.7rem;
+            color: var(--gold-soft);
+            box-shadow: 0 8px 20px rgba(225, 29, 116, 0.3);
         }
         
+        /* Contact Section */
         .contact-section {
-            background: linear-gradient(135deg, var(--soft-purple), var(--soft-pink));
             padding: 100px 0;
             border-radius: 50px 50px 0 0;
+            color: #f4fbf9;
+        }
+
+        .contact-section .section-title { color: #fff; }
+
+        .contact-section .section-title:after {
+            background: linear-gradient(to right, var(--gold-luxury), var(--rose-soft));
         }
         
         .contact-form {
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            background: #fff;
+            padding: 42px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            border: 2px solid var(--gold-luxury);
+            color: var(--text-dark);
         }
         
         .form-control {
-            border-radius: 10px;
-            padding: 12px 15px;
-            border: 1px solid #eaeaea;
+            border-radius: 12px;
+            padding: 13px 16px;
+            border: 1.5px solid #e2ddd8;
             margin-bottom: 20px;
             transition: all 0.3s ease;
+            background: #fcfaf7;
+            color: var(--text-dark);
         }
         
         .form-control:focus {
-            border-color: var(--medium-purple);
-            box-shadow: 0 0 0 0.25rem rgba(177, 156, 217, 0.25);
+            border-color: var(--rose-vibrant);
+            background: #fff;
+            box-shadow: 0 0 0 0.25rem rgba(225, 29, 116, 0.15);
         }
         
+        /* Footer */
         footer {
-            background: var(--text-dark);
-            color: #e8d7f0;
-            padding: 60px 0 30px;
+            background: #071c19;
+            color: #cfe6e0;
+            padding: 65px 0 30px;
+            border-top: 3px solid var(--gold-luxury);
         }
         
         footer h5 {
-            color: var(--soft-pink);
+            color: var(--gold-soft);
             margin-bottom: 25px;
+            font-family: 'Playfair Display', serif;
         }
         
         footer a {
-            color: #e8d7f0;
+            color: #cfe6e0;
             text-decoration: none;
             transition: color 0.3s ease;
         }
         
-        footer a:hover {
-            color: var(--soft-pink);
-        }
+        footer a:hover { color: var(--rose-soft); }
         
         .social-icons a {
-            display: inline-block;
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.1);
+            display: inline-flex;
+            width: 42px; height: 42px;
+            background: rgba(255, 255, 255, 0.08);
             border-radius: 50%;
-            text-align: center;
-            line-height: 40px;
+            align-items: center; justify-content: center;
             margin-right: 10px;
             transition: all 0.3s ease;
         }
         
         .social-icons a:hover {
-            background: var(--medium-purple);
-            transform: translateY(-3px);
+            background: linear-gradient(135deg, var(--rose-vibrant), var(--gold-luxury));
+            color: #fff;
+            transform: translateY(-4px);
         }
         
-        .flower-decoration {
-            position: absolute;
-            opacity: 0.1;
-            z-index: 1;
-        }
+        .flower-decoration { position: absolute; opacity: 0.1; z-index: 1; }
+        .flower-1 { top: 10%; left: 4%; font-size: 160px; color: var(--gold-soft); transform: rotate(15deg); }
+        .flower-2 { bottom: 10%; right: 4%; font-size: 130px; color: var(--rose-soft); transform: rotate(-10deg); }
         
-        .flower-1 {
-            top: 10%;
-            left: 5%;
-            font-size: 150px;
-            color: var(--medium-pink);
-            transform: rotate(15deg);
-        }
-        
-        .flower-2 {
-            bottom: 10%;
-            right: 5%;
-            font-size: 120px;
-            color: var(--medium-purple);
-            transform: rotate(-10deg);
-        }
-        
-        .feature-icon {
-            width: 70px;
-            height: 70px;
-            background: linear-gradient(135deg, var(--soft-pink), var(--soft-purple));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-            font-size: 1.8rem;
-            color: var(--text-dark);
-        }
-        
-        .floating {
-            animation: floating 3s ease-in-out infinite;
-        }
-        
+        .floating { animation: floating 3.5s ease-in-out infinite; }
         @keyframes floating {
             0% { transform: translate(0, 0px); }
-            50% { transform: translate(0, 15px); }
-            100% { transform: translate(0, -0px); }
+            50% { transform: translate(0, 16px); }
+            100% { transform: translate(0, 0px); }
         }
         
-        /* Hero Slider Styles */
-        .hero-slider {
-            position: relative;
-            width: 100%;
-            height: 100vh;
-            overflow: hidden;
-        }
-        
-        .slider-container {
-            width: 100%;
-            height: 100%;
-            position: relative;
-        }
-        
-        .slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            transition: opacity 1s ease-in-out;
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            align-items: center;
-        }
-        
-        .slide.active {
-            opacity: 1;
-        }
-        
-        .slide-content {
-            position: relative;
-            z-index: 2;
-            padding-left: 10%;
-            max-width: 600px;
-            color: rgb(185, 179, 179);
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
-        }
-        
-        .slide-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.3);
-        }
-        
-        .slider-nav {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 10px;
-            z-index: 3;
-        }
-        
-        .slider-dot {
-            width: 12px;
-            height: 12px;
+        .scroll-to-top-btn {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            width: 52px; height: 52px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.5);
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .slider-dot.active {
-            background: white;
-            transform: scale(1.2);
-        }
-        
-        .slider-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.2);
+            background: linear-gradient(135deg, var(--rose-vibrant), var(--gold-luxury));
             border: none;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.5rem;
+            color: #fff;
+            font-size: 1.2rem;
             cursor: pointer;
-            z-index: 3;
+            box-shadow: 0 6px 20px rgba(225, 29, 116, 0.4);
             transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0; visibility: hidden;
+            display: flex; align-items: center; justify-content: center;
         }
         
-        .slider-arrow:hover {
-            background: rgba(255, 255, 255, 0.3);
+        .scroll-to-top-btn:hover {
+            transform: translateY(-4px) scale(1.08);
+            box-shadow: 0 12px 28px rgba(245, 185, 66, 0.6);
         }
         
-        .slider-arrow.prev {
-            left: 30px;
-        }
-        
-        .slider-arrow.next {
-            right: 30px;
-        }
+        .scroll-to-top-btn.show { opacity: 1; visibility: visible; }
         
         @media (max-width: 768px) {
-            .hero-title {
-                font-size: 2.5rem;
-            }
-            
-            .section-title {
-                margin: 60px 0 30px;
-            }
-            
-            .slider-arrow {
-                width: 40px;
-                height: 40px;
-                font-size: 1.2rem;
-            }
-            
-            .slider-arrow.prev {
-                left: 15px;
-            }
-            
-            .slider-arrow.next {
-                right: 15px;
-            }
-            
-            .cart-sidebar {
-                width: 100%;
-                right: -100%;
-            }
+            .hero-title { font-size: 2.5rem; }
+            .section-title { margin: 60px 0 30px; }
+            .cart-sidebar { width: 100%; right: -100%; }
         }
     </style>
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">
-            <a class="navbar-brand" href="#">
-                <i class="fas fa-seedling me-2"></i>Blossom & Petal
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-seedling"></i>Blossom & Petal
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#home">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#shop">Shop</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#services">Services</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#contact">Contact</a>
-                    </li>
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#shop">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
                     <li class="nav-item ms-2">
-                        <button class="btn btn-outline-primary position-relative" id="cart-toggle">
-                            <i class="fas fa-shopping-cart"></i>
-                            <span class="cart-badge" id="cart-count">0</span>
+                        <div class="cart-icon-container">
+                            <button class="btn btn-outline-light position-relative rounded-circle" id="cart-toggle" style="width:42px;height:42px;">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span class="cart-badge" id="cart-count">0</span>
+                            </button>
+                        </div>
+                    </li>
+                    <li class="nav-item ms-2" id="authNavItem">
+                        <button class="btn btn-outline-light rounded-pill" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            <i class="fas fa-user me-1"></i> Login
                         </button>
                     </li>
                 </ul>
@@ -752,15 +650,97 @@
         </div>
     </div>
 
-    <!-- Hero Section -->
-    <section class="hero-section" id="home">
-        <div class="flower-decoration flower-1">
-            <i class="fas fa-spa"></i>
+    <!-- Login / Register Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 22px; border: 2px solid var(--gold-luxury); background: #fff;">
+                <div class="modal-header" style="border-bottom: 1px solid #f0ebe6;">
+                    <h5 class="modal-title" style="color: var(--emerald-deep); font-weight: 800;">Member Access</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-flex mb-4">
+                        <button class="btn btn-primary w-50 me-2" id="loginTabBtn">Sign In</button>
+                        <button class="btn btn-outline-primary w-50" id="registerTabBtn">Create Account</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="loginForm" novalidate>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" id="loginEmail" placeholder="Email address" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="password" class="form-control" id="loginPassword" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Sign In</button>
+                        <p class="text-center mt-3 mb-0" style="color:var(--text-muted);">New here? <a href="#" id="switchToRegister" style="color: var(--rose-vibrant); font-weight:700;">Create an account</a></p>
+                    </form>
+
+                    <!-- Register Form -->
+                    <form id="registerForm" style="display:none;" novalidate>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="regName" placeholder="Full name" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" id="regEmail" placeholder="Email address" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="password" class="form-control" id="regPassword" placeholder="Password (min. 6 characters)" minlength="6" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="password" class="form-control" id="regPasswordConfirm" placeholder="Confirm password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Create Account</button>
+                        <p class="text-center mt-3 mb-0" style="color:var(--text-muted);">Already a member? <a href="#" id="switchToLogin" style="color: var(--rose-vibrant); font-weight:700;">Sign in</a></p>
+                    </form>
+                </div>
+            </div>
         </div>
-        <div class="flower-decoration flower-2">
-            <i class="fas fa-leaf"></i>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border-radius: 22px; border: 2px solid var(--gold-luxury); background: #fff;">
+                <div class="modal-header" style="border-bottom: 1px solid #f0ebe6;">
+                    <h5 class="modal-title" style="color: var(--emerald-deep); font-weight: 800;">Complete Your Order</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <h6 class="fw-bold mb-3" style="color: var(--emerald-deep);">Order Summary</h6>
+                            <div id="checkout-items" class="mb-3"></div>
+                            <div class="fw-bold fs-5" style="color: var(--rose-vibrant);">
+                                Total: $<span id="checkout-total">0.00</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-3" style="color: var(--emerald-deep);">Delivery Details</h6>
+                            <form id="checkout-form" novalidate>
+                                <input type="text" class="form-control" id="checkout-name" name="customer_name" placeholder="Full Name" required>
+                                <input type="email" class="form-control" id="checkout-email" name="customer_email" placeholder="Email Address" required>
+                                <input type="tel" class="form-control" id="checkout-phone" name="customer_phone" placeholder="Phone Number" required>
+                                <textarea class="form-control" id="checkout-address" name="delivery_address" rows="2" placeholder="Delivery Address" required></textarea>
+                                <button type="submit" class="btn btn-primary w-100" id="confirm-order-btn">Confirm Order</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="container hero-content">
+    </div>
+
+    <!-- Hero Section with Video Background -->
+    <section class="hero-section video-bg-section" id="home">
+        <video class="section-bg-video" autoplay muted loop playsinline>
+            <source src="Video 1 (1).mp4" type="video/mp4">
+        </video>
+        <div class="section-bg-overlay hero-overlay"></div>
+
+        <div class="flower-decoration flower-1"><i class="fas fa-spa"></i></div>
+        <div class="flower-decoration flower-2"><i class="fas fa-leaf"></i></div>
+        <div class="container hero-content section-content">
             <div class="row align-items-center">
                 <div class="col-lg-6">
                     <h1 class="hero-title">Bring Nature's Beauty to Your Doorstep</h1>
@@ -770,44 +750,42 @@
                         <button class="btn btn-outline-primary" id="learn-more-btn">Learn More</button>
                     </div>
                 </div>
-                <div class="col-lg-6 text-center floating">
-                    <img src="BANER.png" alt="Beautiful Flower Bouquet" class="img-fluid rounded-circle shadow" style="max-height: 500px;">
-                </div>
+                <!-- <div class="col-lg-6 text-center floating">
+                    <img src="BANER.png" alt="Beautiful Flower Bouquet" class="img-fluid rounded-circle shadow" style="max-height: 480px; border: 5px solid var(--gold-luxury);">
+                </div> -->
             </div>
         </div>
     </section>
 
-    <!-- Shop Section -->
-    <section class="py-5" id="shop">
-        <div class="container">
+    <!-- Shop Section with Video Background -->
+    <section class="py-5 video-bg-section" id="shop">
+        <video class="section-bg-video" autoplay muted loop playsinline>
+            <source src="Video 1 (1).mp4" type="video/mp4">
+        </video>
+        <div class="section-bg-overlay shop-overlay"></div>
+
+        <div class="container section-content">
             <h2 class="section-title">Shop Our Collection</h2>
             
-            <!-- Products Grid -->
             <div class="row" id="products-grid">
                 <!-- Product 1 -->
                 <div class="col-lg-4 col-md-6 product-card" data-category="bouquets" data-price="49.99" data-occasion="birthday anniversary">
                     <div class="card">
-                        <img src="b1 (1).jpeg"width="12px" class="card-img-top" alt="Spring Blossom Bouquet">
+                        <img src="b1 (1).jpeg" class="card-img-top" alt="Spring Blossom Bouquet">
                         <div class="card-body">
                             <h5 class="card-title">Birthday Beautiful Bouquet</h5>
                             <div class="star-rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                                 <span class="rating-count">(24)</span>
                             </div>
-                            <p class="card-text">A vibrant and cheerful birthday card or online graphic. The words "Happy" and "birthday!" are displayed in a fun, energetic layout</p>
+                            <p class="card-text">A vibrant and cheerful birthday bouquet, displayed in a fun, energetic layout.</p>
                             <div class="price">$49.99</div>
-                            
                             <div class="quantity-controls">
-                                <button class="quantity-btn minus" data-product="Spring Blossom">-</button>
-                                <input type="number" class="quantity-input" value="1" min="1" data-product="Spring Blossom">
-                                <button class="quantity-btn plus" data-product="Spring Blossom">+</button>
+                                <button class="quantity-btn minus" data-product="Birthday Beautiful Bouquet">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1" data-product="Birthday Beautiful Bouquet">
+                                <button class="quantity-btn plus" data-product="Birthday Beautiful Bouquet">+</button>
                             </div>
-                            
-                            <button class="btn btn-outline-primary add-to-cart" data-product="Spring Blossom" data-price="49.99" data-image="b1 (1).jpeg">Add to Cart</button>
+                            <button class="btn btn-outline-primary add-to-cart" data-product="Birthday Beautiful Bouquet" data-price="49.99" data-image="b1 (1).jpeg">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -819,23 +797,17 @@
                         <div class="card-body">
                             <h5 class="card-title">Anniversary Elegant Roses With Gifts</h5>
                             <div class="star-rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                                 <span class="rating-count">(32)</span>
                             </div>
-                            <p class="card-text"> A graphic design featuring a list of names in a stylish, modern layout. The names ,suggesting a family connection or a formal name display. The design has a clean, minimalist aesthetic, likely for a special event like Anniversary  or commemorative piece.</p>
+                            <p class="card-text">A stylish, modern floral gift design perfect for a special Anniversary celebration.</p>
                             <div class="price">$59.99</div>
-                            
                             <div class="quantity-controls">
-                                <button class="quantity-btn minus" data-product="Elegant Roses">-</button>
-                                <input type="number" class="quantity-input" value="1" min="1" data-product="Elegant Roses">
-                                <button class="quantity-btn plus" data-product="Elegant Roses">+</button>
+                                <button class="quantity-btn minus" data-product="Anniversary Elegant Roses">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1" data-product="Anniversary Elegant Roses">
+                                <button class="quantity-btn plus" data-product="Anniversary Elegant Roses">+</button>
                             </div>
-                            
-                            <button class="btn btn-outline-primary add-to-cart" data-product="Elegant Roses" data-price="59.99" data-image="a1 (1).jpeg">Add to Cart</button>
+                            <button class="btn btn-outline-primary add-to-cart" data-product="Anniversary Elegant Roses" data-price="59.99" data-image="a1 (1).jpeg">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -843,27 +815,21 @@
                 <!-- Product 3 -->
                 <div class="col-lg-4 col-md-6 product-card" data-category="bouquets" data-price="44.99" data-occasion="birthday">
                     <div class="card">
-                        <img src="w1 (1).jpeg" class="card-img-top" alt="Sunflower Delight Bouquet">
+                        <img src="w1 (1).jpeg" class="card-img-top" alt="Wedding Bridal Bouquet">
                         <div class="card-body">
                             <h5 class="card-title">Wedding and Bridal Bouquets</h5>
                             <div class="star-rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                                 <span class="rating-count">(18)</span>
                             </div>
-                            <p class="card-text">A lush, voluminous all-white bridal bouquet. It is dominated by large white roses and other white blooms, with a generous amount of baby's breath and some thin green foliage/stems. This bouquet emphasizes purity and classic elegance.</p>
+                            <p class="card-text">A lush, voluminous all-white bridal bouquet dominated by large white roses and baby's breath.</p>
                             <div class="price">$44.99</div>
-                            
                             <div class="quantity-controls">
-                                <button class="quantity-btn minus" data-product="Sunflower Delight">-</button>
-                                <input type="number" class="quantity-input" value="1" min="1" data-product="Sunflower Delight">
-                                <button class="quantity-btn plus" data-product="Sunflower Delight">+</button>
+                                <button class="quantity-btn minus" data-product="Wedding and Bridal Bouquets">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1" data-product="Wedding and Bridal Bouquets">
+                                <button class="quantity-btn plus" data-product="Wedding and Bridal Bouquets">+</button>
                             </div>
-                            
-                            <button class="btn btn-outline-primary add-to-cart" data-product="Sunflower Delight" data-price="44.99" data-image="w1 (1).jpeg">Add to Cart</button>
+                            <button class="btn btn-outline-primary add-to-cart" data-product="Wedding and Bridal Bouquets" data-price="44.99" data-image="w1 (1).jpeg">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -871,27 +837,21 @@
                 <!-- Product 4 -->
                 <div class="col-lg-4 col-md-6 product-card" data-category="arrangements" data-price="69.99" data-occasion="wedding anniversary">
                     <div class="card">
-                        <img src="s1 (1).jpeg" class="card-img-top" alt="Orchid Elegance">
+                        <img src="s1 (1).jpeg" class="card-img-top" alt="Sympathy Arrangement">
                         <div class="card-body">
                             <h5 class="card-title">Sympathy and Respect Arrangements</h5>
                             <div class="star-rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                                 <span class="rating-count">(29)</span>
                             </div>
-                            <p class="card-text">A traditional arrangement of white lilies, chrysanthemums, and other white filler flowers presented in a woven basket with a handle. It has a classic, serene look often associated with expressing sympathy or conveying peaceful wishes</p>
+                            <p class="card-text">A traditional arrangement of white lilies, chrysanthemums, and filler flowers in a woven basket.</p>
                             <div class="price">$69.99</div>
-                            
                             <div class="quantity-controls">
-                                <button class="quantity-btn minus" data-product="Orchid Elegance">-</button>
-                                <input type="number" class="quantity-input" value="1" min="1" data-product="Orchid Elegance">
-                                <button class="quantity-btn plus" data-product="Orchid Elegance">+</button>
+                                <button class="quantity-btn minus" data-product="Sympathy and Respect Arrangements 1">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1" data-product="Sympathy and Respect Arrangements 1">
+                                <button class="quantity-btn plus" data-product="Sympathy and Respect Arrangements 1">+</button>
                             </div>
-                            
-                            <button class="btn btn-outline-primary add-to-cart" data-product="Orchid Elegance" data-price="69.99" data-image="s1 (1).jpeg">Add to Cart</button>
+                            <button class="btn btn-outline-primary add-to-cart" data-product="Sympathy and Respect Arrangements 1" data-price="69.99" data-image="s1 (1).jpeg">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -899,27 +859,21 @@
                 <!-- Product 5 -->
                 <div class="col-lg-4 col-md-6 product-card" data-category="plants" data-price="34.99" data-occasion="birthday anniversary">
                     <div class="card">
-                        <img src="a1 (2).jpeg" class="card-img-top" alt="Succulent Garden">
+                        <img src="a1 (2).jpeg" class="card-img-top" alt="Anniversary Bouquet">
                         <div class="card-body">
                             <h5 class="card-title">Beautiful Anniversary Bouquet</h5>
                             <div class="star-rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                                 <span class="rating-count">(41)</span>
                             </div>
-                            <p class="card-text">A simple and elegant announcement card with the message "Happy Anniversary" in a classic script or print font. The design is clean and focused, making it suitable for a traditional anniversary greeting card or a digital message</p>
+                            <p class="card-text">A simple and elegant bouquet with classic charm for a traditional anniversary greeting.</p>
                             <div class="price">$34.99</div>
-                            
                             <div class="quantity-controls">
-                                <button class="quantity-btn minus" data-product="Succulent Garden">-</button>
-                                <input type="number" class="quantity-input" value="1" min="1" data-product="Succulent Garden">
-                                <button class="quantity-btn plus" data-product="Succulent Garden">+</button>
+                                <button class="quantity-btn minus" data-product="Beautiful Anniversary Bouquet">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1" data-product="Beautiful Anniversary Bouquet">
+                                <button class="quantity-btn plus" data-product="Beautiful Anniversary Bouquet">+</button>
                             </div>
-                            
-                            <button class="btn btn-outline-primary add-to-cart" data-product="Succulent Garden" data-price="34.99" data-image="a1 (2).jpeg">Add to Cart</button>
+                            <button class="btn btn-outline-primary add-to-cart" data-product="Beautiful Anniversary Bouquet" data-price="34.99" data-image="a1 (2).jpeg">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -927,27 +881,21 @@
                 <!-- Product 6 -->
                 <div class="col-lg-4 col-md-6 product-card" data-category="bouquets" data-price="39.99" data-occasion="sympathy">
                     <div class="card">
-                        <img src="b1 (1).png" class="card-img-top" alt="White Lily Serenity">
+                        <img src="Birthday Bouquet With Gifts.jfif" class="card-img-top" alt="Birthday Bouquet Gifts">
                         <div class="card-body">
                             <h5 class="card-title">Birthday Bouquet With Gifts</h5>
                             <div class="star-rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                                 <span class="rating-count">(15)</span>
                             </div>
-                            <p class="card-text">A graphic featuring a collection of abbreviated or stylized words, possibly representing product names, brand lines, or conceptual themes. The design has a modern, almost cryptic feel, suitable for a lookbook, product lineup, or contemporary art piece</p>
+                            <p class="card-text">A modern floral gift arrangement with contemporary styling and fresh seasonal blooms.</p>
                             <div class="price">$39.99</div>
-                            
                             <div class="quantity-controls">
-                                <button class="quantity-btn minus" data-product="White Lily Serenity">-</button>
-                                <input type="number" class="quantity-input" value="1" min="1" data-product="White Lily Serenity">
-                                <button class="quantity-btn plus" data-product="White Lily Serenity">+</button>
+                                <button class="quantity-btn minus" data-product="Birthday Bouquet With Gifts">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1" data-product="Birthday Bouquet With Gifts">
+                                <button class="quantity-btn plus" data-product="Birthday Bouquet With Gifts">+</button>
                             </div>
-                            
-                            <button class="btn btn-outline-primary add-to-cart" data-product="White Lily Serenity" data-price="39.99" data-image="b1 (1).png">Add to Cart</button>
+                            <button class="btn btn-outline-primary add-to-cart" data-product="Birthday Bouquet With Gifts" data-price="39.99" data-image="Birthday Bouquet With Gifts.jfif">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -955,27 +903,21 @@
                 <!-- Product 7 -->
                 <div class="col-lg-4 col-md-6 product-card" data-category="bouquets" data-price="52.99" data-occasion="birthday anniversary">
                     <div class="card">
-                        <img src="w1 (2).jpeg" class="card-img-top" alt="Tulip Symphony">
+                        <img src="w1 (2).jpeg" class="card-img-top" alt="Bridal Bouquet">
                         <div class="card-body">
                             <h5 class="card-title">Bridal Bouquet</h5>
                             <div class="star-rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                                 <span class="rating-count">(27)</span>
                             </div>
-                            <p class="card-text">A stunning, classic bridal bouquet featuring a mix of blush pink/peach and creamy white roses. The bouquet is abundantly accented with baby's breath, giving it a soft, ethereal, and traditional look. The bride's sequined dress and ring are partially visible, adding to the wedding context</p>
+                            <p class="card-text">A stunning classic bridal bouquet featuring blush pink and creamy white roses accented with baby's breath.</p>
                             <div class="price">$52.99</div>
-                            
                             <div class="quantity-controls">
-                                <button class="quantity-btn minus" data-product="Tulip Symphony">-</button>
-                                <input type="number" class="quantity-input" value="1" min="1" data-product="Tulip Symphony">
-                                <button class="quantity-btn plus" data-product="Tulip Symphony">+</button>
+                                <button class="quantity-btn minus" data-product="Bridal Bouquet">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1" data-product="Bridal Bouquet">
+                                <button class="quantity-btn plus" data-product="Bridal Bouquet">+</button>
                             </div>
-                            
-                            <button class="btn btn-outline-primary add-to-cart" data-product="Tulip Symphony" data-price="52.99" data-image="w1 (2).jpeg">Add to Cart</button>
+                            <button class="btn btn-outline-primary add-to-cart" data-product="Bridal Bouquet" data-price="52.99" data-image="w1 (2).jpeg">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -983,27 +925,21 @@
                 <!-- Product 8 -->
                 <div class="col-lg-4 col-md-6 product-card" data-category="arrangements" data-price="64.99" data-occasion="wedding anniversary">
                     <div class="card">
-                        <img src="s1 (2).jpeg" class="card-img-top" alt="Peony Paradise">
+                        <img src="s1 (2).jpeg" class="card-img-top" alt="Sympathy Arrangement 2">
                         <div class="card-body">
                             <h5 class="card-title">Sympathy and Respect Arrangements</h5>
                             <div class="star-rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                                 <span class="rating-count">(36)</span>
                             </div>
-                            <p class="card-text">A contemporary, handheld bouquet composed primarily of large white lilies (some still in bud) and baby's breath. It is elegantly wrapped in white and soft grey paper and tied with a pink ribbon, suggesting a formal and respectful presentation.</p>
+                            <p class="card-text">A contemporary handheld bouquet composed of large white lilies and baby's breath with a pink ribbon.</p>
                             <div class="price">$64.99</div>
-                            
                             <div class="quantity-controls">
-                                <button class="quantity-btn minus" data-product="Peony Paradise">-</button>
-                                <input type="number" class="quantity-input" value="1" min="1" data-product="Peony Paradise">
-                                <button class="quantity-btn plus" data-product="Peony Paradise">+</button>
+                                <button class="quantity-btn minus" data-product="Sympathy and Respect Arrangements 2">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1" data-product="Sympathy and Respect Arrangements 2">
+                                <button class="quantity-btn plus" data-product="Sympathy and Respect Arrangements 2">+</button>
                             </div>
-                            
-                            <button class="btn btn-outline-primary add-to-cart" data-product="Peony Paradise" data-price="64.99" data-image="s1 (2).jpeg">Add to Cart</button>
+                            <button class="btn btn-outline-primary add-to-cart" data-product="Sympathy and Respect Arrangements 2" data-price="64.99" data-image="s1 (2).jpeg">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -1011,27 +947,21 @@
                 <!-- Product 9 -->
                 <div class="col-lg-4 col-md-6 product-card" data-category="bouquets" data-price="47.99" data-occasion="birthday">
                     <div class="card">
-                        <img src="w1 (3).jpeg" class="card-img-top" alt="Daisy Delight">
+                        <img src="w1 (3).jpeg" class="card-img-top" alt="Bridal Bouquets 2">
                         <div class="card-body">
                             <h5 class="card-title">Bridal Bouquets</h5>
                             <div class="star-rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                                 <span class="rating-count">(22)</span>
                             </div>
-                            <p class="card-text">A meticulously arranged, rounded bouquet showcasing light peach/apricot roses and smaller white filler flowers (possibly lisianthus or spray roses). It includes soft, muted green eucalyptus leaves for texture and is tied with a satin ribbon in a matching champagne or ivory color, presenting a refined and modern bridal style</p>
+                            <p class="card-text">A meticulously arranged rounded bouquet showcasing light peach roses and eucalyptus leaves.</p>
                             <div class="price">$47.99</div>
-                            
                             <div class="quantity-controls">
-                                <button class="quantity-btn minus" data-product="Daisy Delight">-</button>
-                                <input type="number" class="quantity-input" value="1" min="1" data-product="Daisy Delight">
-                                <button class="quantity-btn plus" data-product="Daisy Delight">+</button>
+                                <button class="quantity-btn minus" data-product="Bridal Bouquets">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1" data-product="Bridal Bouquets">
+                                <button class="quantity-btn plus" data-product="Bridal Bouquets">+</button>
                             </div>
-                            
-                            <button class="btn btn-outline-primary add-to-cart" data-product="Daisy Delight" data-price="47.99" data-image="w1 (3).jpeg">Add to Cart</button>
+                            <button class="btn btn-outline-primary add-to-cart" data-product="Bridal Bouquets" data-price="47.99" data-image="w1 (3).jpeg">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -1039,27 +969,21 @@
                 <!-- Product 10 -->
                 <div class="col-lg-4 col-md-6 product-card" data-category="arrangements" data-price="74.99" data-occasion="anniversary wedding">
                     <div class="card">
-                        <img src="b1 (2).jpeg" class="card-img-top" alt="Lavender Dreams">
+                        <img src="b1 (2).jpeg" class="card-img-top" alt="Celebration Gift Set">
                         <div class="card-body">
                             <h5 class="card-title">Celebration/Birthday Gift Set</h5>
                             <div class="star-rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                                 <span class="rating-count">(19)</span>
                             </div>
-                            <p class="card-text">A beautifully composed gift set featuring a vibrant bouquet of red and pink flowers, including red roses and pink gerbera daisies, interspersed with baby's breath and wrapped in elegant paper. Alongside the flowers is a small, pink birthday cake in a clear box, decorated with tiny red hearts. A neatly wrapped envelope or card with a dark red ribbon completes the thoughtful arrangement</p>
+                            <p class="card-text">A beautifully composed gift set featuring a vibrant bouquet of red and pink flowers with a small cake.</p>
                             <div class="price">$74.99</div>
-                            
                             <div class="quantity-controls">
-                                <button class="quantity-btn minus" data-product="Lavender Dreams">-</button>
-                                <input type="number" class="quantity-input" value="1" min="1" data-product="Lavender Dreams">
-                                <button class="quantity-btn plus" data-product="Lavender Dreams">+</button>
+                                <button class="quantity-btn minus" data-product="Celebration/Birthday Gift Set">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1" data-product="Celebration/Birthday Gift Set">
+                                <button class="quantity-btn plus" data-product="Celebration/Birthday Gift Set">+</button>
                             </div>
-                            
-                            <button class="btn btn-outline-primary add-to-cart" data-product="Lavender Dreams" data-price="74.99" data-image="b1 (2).jpeg">Add to Cart</button>
+                            <button class="btn btn-outline-primary add-to-cart" data-product="Celebration/Birthday Gift Set" data-price="74.99" data-image="b1 (2).jpeg">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -1071,22 +995,16 @@
                         <div class="card-body">
                             <h5 class="card-title">Cactus Collection</h5>
                             <div class="star-rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                                 <span class="rating-count">(33)</span>
                             </div>
-                            <p class="card-text">A specific anniversary celebration card, marking the date August 29, 2015 (8.29.15). The text "Happy Anniversary" is the central focus, indicating this was created to celebrate a milestone for a couple on that particular date. It serves as a personalized memento or invitation</p>
+                            <p class="card-text">A personalized anniversary celebration arrangement marking a special milestone.</p>
                             <div class="price">$29.99</div>
-                            
                             <div class="quantity-controls">
                                 <button class="quantity-btn minus" data-product="Cactus Collection">-</button>
                                 <input type="number" class="quantity-input" value="1" min="1" data-product="Cactus Collection">
                                 <button class="quantity-btn plus" data-product="Cactus Collection">+</button>
                             </div>
-                            
                             <button class="btn btn-outline-primary add-to-cart" data-product="Cactus Collection" data-price="29.99" data-image="a1 (3).jpeg">Add to Cart</button>
                         </div>
                     </div>
@@ -1095,27 +1013,21 @@
                 <!-- Product 12 -->
                 <div class="col-lg-4 col-md-6 product-card" data-category="bouquets" data-price="54.99" data-occasion="wedding anniversary">
                     <div class="card">
-                        <img src="s1 (3).jpeg" class="card-img-top" alt="Garden Roses">
+                        <img src="s1 (3).jpeg" class="card-img-top" alt="Respect Arrangements">
                         <div class="card-body">
                             <h5 class="card-title">Respect Arrangements</h5>
                             <div class="star-rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                                 <span class="rating-count">(28)</span>
                             </div>
-                            <p class="card-text">A large floral wreath typically used for a funeral or memorial service. It features a dense, circular arrangement of white gerbera daisies, white/pink roses, and light green foliage. A commemorative banner reading "Loving Sister" across the bottom clearly indicates its purpose as a tribute</p>
+                            <p class="card-text">A large floral wreath for a memorial service featuring white daisies, roses, and green foliage.</p>
                             <div class="price">$54.99</div>
-                            
                             <div class="quantity-controls">
-                                <button class="quantity-btn minus" data-product="Garden Roses">-</button>
-                                <input type="number" class="quantity-input" value="1" min="1" data-product="Garden Roses">
-                                <button class="quantity-btn plus" data-product="Garden Roses">+</button>
+                                <button class="quantity-btn minus" data-product="Respect Arrangements">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1" data-product="Respect Arrangements">
+                                <button class="quantity-btn plus" data-product="Respect Arrangements">+</button>
                             </div>
-                            
-                            <button class="btn btn-outline-primary add-to-cart" data-product="Garden Roses" data-price="54.99" data-image="s1 (3).jpeg">Add to Cart</button>
+                            <button class="btn btn-outline-primary add-to-cart" data-product="Respect Arrangements" data-price="54.99" data-image="s1 (3).jpeg">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -1127,12 +1039,11 @@
     <div class="cart-overlay" id="cart-overlay"></div>
     <div class="cart-sidebar" id="cart-sidebar">
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h4>Your Cart</h4>
+            <h4 style="color: var(--emerald-deep); font-weight:800;">Your Cart</h4>
             <button class="btn-close" id="close-cart"></button>
         </div>
         
         <div id="cart-items">
-            <!-- Cart items will be dynamically added here -->
             <div class="empty-cart">
                 <i class="fas fa-shopping-cart"></i>
                 <p>Your cart is empty</p>
@@ -1147,12 +1058,17 @@
         <button class="btn btn-outline-primary w-100 mt-2" id="continue-shopping" style="display: none;">Continue Shopping</button>
     </div>
 
-    <!-- About Section -->
-    <section class="about-section" id="about">
-        <div class="container">
+    <!-- About Section with Video Background -->
+    <section class="about-section video-bg-section" id="about">
+        <video class="section-bg-video" autoplay muted loop playsinline>
+            <source src="Video 1 (1).mp4" type="video/mp4">
+        </video>
+        <div class="section-bg-overlay about-overlay"></div>
+
+        <div class="container section-content">
             <div class="row align-items-center">
                 <div class="col-lg-6">
-                    <img src="ABOUT1.png" alt="Florist arranging flowers" class="img-fluid rounded shadow">
+                    <img src="shop name.jpeg" alt="Florist arranging flowers" class="img-fluid rounded shadow" style="border: 4px solid var(--gold-luxury);">
                 </div>
                 <div class="col-lg-6">
                     <h2 class="section-title text-start">Our Story</h2>
@@ -1164,62 +1080,55 @@
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section class="services-section" id="services">
-        <div class="container">
+    <!-- Services Section with Video Background -->
+    <section class="services-section video-bg-section" id="services">
+        <video class="section-bg-video" autoplay muted loop playsinline>
+            <source src="Video 1 (1).mp4" type="video/mp4">
+        </video>
+        <div class="section-bg-overlay services-overlay"></div>
+
+        <div class="container section-content">
             <h2 class="section-title">Our Services</h2>
             <div class="row">
                 <div class="col-lg-4 col-md-6">
                     <div class="service-item">
-                        <div class="feature-icon">
-                            <i class="fas fa-gift"></i>
-                        </div>
-                        <h4>Custom Arrangements</h4>
+                        <div class="feature-icon"><i class="fas fa-gift"></i></div>
+                        <h4 style="color: var(--emerald-deep); font-weight:700;">Custom Arrangements</h4>
                         <p>We create bespoke floral designs tailored to your specific occasion, style, and preferences.</p>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6">
                     <div class="service-item">
-                        <div class="feature-icon">
-                            <i class="fas fa-truck"></i>
-                        </div>
-                        <h4>Same Day Delivery</h4>
+                        <div class="feature-icon"><i class="fas fa-truck"></i></div>
+                        <h4 style="color: var(--emerald-deep); font-weight:700;">Same Day Delivery</h4>
                         <p>Order by 2pm for same-day delivery within our service area. Perfect for last-minute surprises!</p>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6">
                     <div class="service-item">
-                        <div class="feature-icon">
-                            <i class="fas fa-ring"></i>
-                        </div>
-                        <h4>Wedding & Events</h4>
+                        <div class="feature-icon"><i class="fas fa-ring"></i></div>
+                        <h4 style="color: var(--emerald-deep); font-weight:700;">Wedding & Events</h4>
                         <p>Complete floral services for weddings and special events, from bouquets to venue decorations.</p>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6">
                     <div class="service-item">
-                        <div class="feature-icon">
-                            <i class="fas fa-home"></i>
-                        </div>
-                        <h4>Subscription Service</h4>
+                        <div class="feature-icon"><i class="fas fa-home"></i></div>
+                        <h4 style="color: var(--emerald-deep); font-weight:700;">Subscription Service</h4>
                         <p>Receive a fresh bouquet regularly with our subscription service. Perfect for home or office.</p>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6">
                     <div class="service-item">
-                        <div class="feature-icon">
-                            <i class="fas fa-leaf"></i>
-                        </div>
-                        <h4>Plant Care Guidance</h4>
+                        <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                        <h4 style="color: var(--emerald-deep); font-weight:700;">Plant Care Guidance</h4>
                         <p>Expert advice on keeping your flowers fresh longer and caring for your indoor plants.</p>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6">
                     <div class="service-item">
-                        <div class="feature-icon">
-                            <i class="fas fa-hand-holding-heart"></i>
-                        </div>
-                        <h4>Corporate Accounts</h4>
+                        <div class="feature-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                        <h4 style="color: var(--emerald-deep); font-weight:700;">Corporate Accounts</h4>
                         <p>Special services for businesses, including regular office floral arrangements and event flowers.</p>
                     </div>
                 </div>
@@ -1227,9 +1136,14 @@
         </div>
     </section>
 
-    <!-- Testimonials -->
-    <section class="py-5 bg-light">
-        <div class="container">
+    <!-- Testimonials with Video Background -->
+    <section class="py-5 video-bg-section" style="border-radius: 50px; margin: 40px 0; border-top: 3px solid var(--gold-luxury); border-bottom: 3px solid var(--rose-soft);">
+        <video class="section-bg-video" autoplay muted loop playsinline>
+            <source src="Video 1 (1).mp4" type="video/mp4">
+        </video>
+        <div class="section-bg-overlay testimonials-overlay"></div>
+
+        <div class="container section-content">
             <h2 class="section-title">What Our Customers Say</h2>
             <div class="row">
                 <div class="col-lg-4">
@@ -1257,35 +1171,39 @@
         </div>
     </section>
 
-    <!-- Contact Section -->
-<section class="contact-section" id="contact">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 mx-auto">
-                <h2 class="section-title">Get In Touch</h2>
-                <div class="contact-form">
-                    <form id="contact-form">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <input type="text" class="form-control" placeholder="Your Name" required id="contact-name" pattern="[A-Za-z\s]+" title="Please enter only letters">
-                                <div class="invalid-feedback" id="name-error" style="display: none;">
-                                    Please enter a valid name (letters only)
+    <!-- Contact Section with Video Background -->
+    <section class="contact-section video-bg-section" id="contact">
+        <video class="section-bg-video" autoplay muted loop playsinline>
+            <source src="Video 1 (1).mp4" type="video/mp4">
+        </video>
+        <div class="section-bg-overlay contact-overlay"></div>
+
+        <div class="container section-content">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="section-title">Get In Touch</h2>
+                    <div class="contact-form">
+                        <form id="contact-form" action="https://formspree.io/f/mvkrdpje" method="POST" novalidate>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" name="name" placeholder="Your Name" required id="contact-name" pattern="[A-Za-z\s]+" title="Please enter only letters">
+                                    <div class="invalid-feedback" id="name-error" style="display: none;">
+                                        Please enter a valid name (letters only)
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control" name="email" placeholder="Your Email" required id="contact-email">
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <input type="email" class="form-control" placeholder="Your Email" required id="contact-email">
-                            </div>
-                        </div>
-                        <input type="text" class="form-control" placeholder="Subject" required id="contact-subject">
-                        <textarea class="form-control" rows="5" placeholder="Your Message" required id="contact-message"></textarea>
-                        <button type="submit" class="btn btn-primary w-100">Send Message</button>
-                    </form>
+                            <input type="text" class="form-control" name="subject" placeholder="Subject" required id="contact-subject">
+                            <textarea class="form-control" name="message" rows="5" placeholder="Your Message" required id="contact-message"></textarea>
+                            <button type="submit" class="btn btn-primary w-100" id="contact-submit-btn">Send Message</button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
-    
+    </section>
 
     <!-- Footer -->
     <footer>
@@ -1295,47 +1213,65 @@
                     <h5><i class="fas fa-seedling me-2"></i>Blossom & Petal</h5>
                     <p>Bringing nature's beauty to your doorstep with fresh, exquisite floral arrangements for every occasion.</p>
                     <div class="social-icons mt-4">
-                        <a href="#" class="social-link" data-platform="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="social-link" data-platform="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="social-link" data-platform="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="social-link" data-platform="Pinterest"><i class="fab fa-pinterest"></i></a>
+                        <a href="https://www.facebook.com" target="_blank" rel="noopener" class="social-link" data-platform="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener" class="social-link" data-platform="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener" class="social-link" data-platform="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.pinterest.com" target="_blank" rel="noopener" class="social-link" data-platform="Pinterest"><i class="fab fa-pinterest"></i></a>
                     </div>
                 </div>
                 <div class="col-lg-2 col-md-6 mb-4">
                     <h5>Quick Links</h5>
                     <ul class="list-unstyled">
-                        <li><a href="#home" class="footer-link">Home</a></li>
-                        <li><a href="#shop" class="footer-link">Shop</a></li>
-                        <li><a href="#about" class="footer-link">About</a></li>
-                        <li><a href="#services" class="footer-link">Services</a></li>
-                        <li><a href="#contact" class="footer-link">Contact</a></li>
+                        <li><a href="#home" class="footer-link d-block mb-2">Home</a></li>
+                        <li><a href="#shop" class="footer-link d-block mb-2">Shop</a></li>
+                        <li><a href="#about" class="footer-link d-block mb-2">About</a></li>
+                        <li><a href="#services" class="footer-link d-block mb-2">Services</a></li>
+                        <li><a href="#contact" class="footer-link d-block mb-2">Contact</a></li>
                     </ul>
                 </div>
-                <div class="col-lg-3 col-md-6 mb-4">
-                    
-                </div>
+                <div class="col-lg-3 col-md-6 mb-4"></div>
                 <div class="col-lg-3 mb-4">
                     <h5>Contact Info</h5>
                     <p><i class="fas fa-map-marker-alt me-2"></i> 123 Flower Street, Bloomville</p>
-                    <p><i class="fas fa-phone me-2"></i> (555) 123-4567</p>
-                    <p><i class="fas fa-envelope me-2"></i> hello@blossompetal.com</p>
+                    <p><i class="fas fa-phone me-2"></i> <a href="tel:5551234567">(555) 123-4567</a></p>
+                    <p><i class="fas fa-envelope me-2"></i> <a href="mailto:hello@blossompetal.com">hello@blossompetal.com</a></p>
                     <p><i class="fas fa-clock me-2"></i> Mon-Sat: 9am-6pm, Sun: 10am-4pm</p>
-                    <button class="btn btn-outline-light btn-sm mt-2" id="get-directions">Get Directions</button>
+                    <button class="btn btn-outline-light btn-sm mt-2 rounded-pill" id="get-directions">Get Directions</button>
                 </div>
             </div>
             <hr class="bg-light">
             <div class="text-center py-3">
-                <p class="mb-0">&copy; 2023 Blossom & Petal. All rights reserved.</p>
+                <p class="mb-0">&copy; 2026 Blossom & Petal. All rights reserved.</p>
                 <button class="btn btn-link text-light p-0 mt-1" id="back-to-top">Back to Top</button>
             </div>
         </div>
     </footer>
 
+    <button id="scrollToTopBtn" class="scroll-to-top-btn" aria-label="Scroll to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // YOUR EXACT ORIGINAL JAVASCRIPT - NO CHANGES
         document.addEventListener('DOMContentLoaded', function() {
-            // Shopping Cart Functionality
+            function isLoggedIn() {
+                return !!localStorage.getItem('blossom_session');
+            }
+
+            function requireLogin(actionText) {
+                if (isLoggedIn()) return true;
+                showAlert('Please sign in first to ' + (actionText || 'continue') + '.', 'warning');
+                var loginModalEl = document.getElementById('loginModal');
+                if (loginModalEl && window.bootstrap) {
+                    bootstrap.Modal.getOrCreateInstance(loginModalEl).show();
+                }
+                return false;
+            }
+
+            function isValidEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+
             let cart = [];
             const cartSidebar = document.getElementById('cart-sidebar');
             const cartOverlay = document.getElementById('cart-overlay');
@@ -1347,97 +1283,78 @@
             const checkoutBtn = document.getElementById('checkout-btn');
             const continueShoppingBtn = document.getElementById('continue-shopping');
             const cartCount = document.getElementById('cart-count');
+            const checkoutModalEl = document.getElementById('checkoutModal');
+            const checkoutModal = new bootstrap.Modal(checkoutModalEl);
 
-            // Toggle Cart Sidebar
             cartToggle.addEventListener('click', () => {
+                if (!requireLogin('view your cart')) return;
                 cartSidebar.classList.add('open');
                 cartOverlay.classList.add('active');
             });
 
-            closeCart.addEventListener('click', () => {
+            function closeCartSidebar() {
                 cartSidebar.classList.remove('open');
                 cartOverlay.classList.remove('active');
-            });
+            }
+            closeCart.addEventListener('click', closeCartSidebar);
+            cartOverlay.addEventListener('click', closeCartSidebar);
+            continueShoppingBtn.addEventListener('click', closeCartSidebar);
 
-            cartOverlay.addEventListener('click', () => {
-                cartSidebar.classList.remove('open');
-                cartOverlay.classList.remove('active');
-            });
-
-            continueShoppingBtn.addEventListener('click', () => {
-                cartSidebar.classList.remove('open');
-                cartOverlay.classList.remove('active');
-            });
-
-            // Custom Alert Function
             function showAlert(message, type = 'success') {
                 const alert = document.querySelector('.custom-alert');
                 const alertMessage = alert.querySelector('.alert-message');
                 const alertIcon = alert.querySelector('i');
                 
-                // Set alert content
                 alertMessage.textContent = message;
-                
-                // Set alert type
-                alert.className = `custom-alert alert alert-dismissible fade show`;
+                alert.className = 'custom-alert alert alert-dismissible fade show';
                 
                 if (type === 'success') {
                     alert.classList.add('alert-success');
                     alertIcon.className = 'fas fa-check-circle me-2';
+                } else if (type === 'warning') {
+                    alert.classList.add('alert-warning');
+                    alertIcon.className = 'fas fa-exclamation-triangle me-2';
                 } else {
                     alert.classList.add('alert-info');
                     alertIcon.className = 'fas fa-info-circle me-2';
                 }
                 
-                // Show alert
                 alert.style.display = 'block';
+                clearTimeout(alert._timer);
+                alert._timer = setTimeout(() => { alert.style.display = 'none'; }, 5000);
                 
-                // Auto hide after 5 seconds
-                setTimeout(() => {
-                    alert.style.display = 'none';
-                }, 5000);
-                
-                // Add manual close functionality
                 const closeBtn = alert.querySelector('.alert-close');
-                closeBtn.onclick = function() {
-                    alert.style.display = 'none';
-                };
+                closeBtn.onclick = function() { alert.style.display = 'none'; };
             }
 
-            // Add to Cart Functionality
             document.querySelectorAll('.add-to-cart').forEach(button => {
-                button.addEventListener('click', function() {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    if (!requireLogin('add items to your cart')) return;
+
                     const productName = this.getAttribute('data-product');
                     const productPrice = parseFloat(this.getAttribute('data-price'));
                     const productImage = this.getAttribute('data-image');
                     const quantityInput = document.querySelector(`.quantity-input[data-product="${productName}"]`);
                     const quantity = parseInt(quantityInput.value);
                     
-                    // Check if product already in cart
                     const existingItem = cart.find(item => item.name === productName);
-                    
                     if (existingItem) {
                         existingItem.quantity += quantity;
                     } else {
-                        cart.push({
-                            name: productName,
-                            price: productPrice,
-                            image: productImage,
-                            quantity: quantity
-                        });
+                        cart.push({ name: productName, price: productPrice, image: productImage, quantity: quantity });
                     }
                     
                     updateCart();
                     showAlert(`${productName} added to cart successfully!`);
-                    
-                    // Reset quantity to 1
                     quantityInput.value = 1;
                 });
             });
 
-            // Quantity Controls
             document.querySelectorAll('.quantity-btn.plus').forEach(button => {
-                button.addEventListener('click', function() {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    if (!requireLogin('select a product')) return;
                     const productName = this.getAttribute('data-product');
                     const quantityInput = document.querySelector(`.quantity-input[data-product="${productName}"]`);
                     quantityInput.value = parseInt(quantityInput.value) + 1;
@@ -1445,7 +1362,9 @@
             });
 
             document.querySelectorAll('.quantity-btn.minus').forEach(button => {
-                button.addEventListener('click', function() {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    if (!requireLogin('select a product')) return;
                     const productName = this.getAttribute('data-product');
                     const quantityInput = document.querySelector(`.quantity-input[data-product="${productName}"]`);
                     if (parseInt(quantityInput.value) > 1) {
@@ -1454,13 +1373,44 @@
                 });
             });
 
-            // Update Cart Display
+            document.querySelectorAll('.quantity-input').forEach(input => {
+                input.addEventListener('change', function() {
+                    if (!requireLogin('change quantity')) {
+                        this.value = 1;
+                        return;
+                    }
+                    const name = this.getAttribute('data-product');
+                    const qty = parseInt(this.value) || 1;
+                    showAlert(`Quantity for ${name} set to ${qty}.`, 'info');
+                });
+            });
+
+            document.querySelectorAll('.product-card').forEach(card => {
+                const addBtn = card.querySelector('.add-to-cart');
+                if (!addBtn) return;
+                const productName = addBtn.getAttribute('data-product');
+                const productPrice = parseFloat(addBtn.getAttribute('data-price'));
+                let alerted = false;
+
+                card.addEventListener('click', function(e) {
+                    if (e.target.closest('.add-to-cart')) return;
+                    if (e.target.closest('.quantity-btn')) return;
+                    if (e.target.closest('.quantity-input')) return;
+
+                    if (!requireLogin('select a product')) return;
+
+                    if (!alerted) {
+                        alerted = true;
+                        showAlert(`You selected ${productName} — $${productPrice.toFixed(2)}. Add it to your cart when ready!`, 'info');
+                        setTimeout(() => { alerted = false; }, 4000);
+                    }
+                });
+            });
+
             function updateCart() {
-                // Update cart count
                 const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
                 cartCount.textContent = totalItems;
                 
-                // Update cart items
                 if (cart.length === 0) {
                     cartItems.innerHTML = `
                         <div class="empty-cart">
@@ -1494,7 +1444,6 @@
                         cartItems.appendChild(cartItem);
                     });
                     
-                    // Add event listeners to remove buttons
                     document.querySelectorAll('.remove-item').forEach(button => {
                         button.addEventListener('click', function() {
                             const index = parseInt(this.getAttribute('data-index'));
@@ -1505,7 +1454,6 @@
                         });
                     });
                     
-                    // Update total
                     totalAmount.textContent = total.toFixed(2);
                     cartTotal.style.display = 'block';
                     checkoutBtn.style.display = 'block';
@@ -1513,92 +1461,291 @@
                 }
             }
 
-            // Checkout Button
+            /* =========================================================
+               CHECKOUT MODAL FLOW
+            ========================================================= */
             checkoutBtn.addEventListener('click', () => {
-                if (cart.length > 0) {
-                    showAlert('Proceeding to checkout! Thank you for your order.', 'success');
-                    // In a real application, you would redirect to a checkout page
-                    // window.location.href = 'checkout.html';
-                    
-                    // For demo purposes, we'll just clear the cart
-                    setTimeout(() => {
+                if (!requireLogin('checkout')) return;
+                if (cart.length === 0) return;
+
+                const box = document.getElementById('checkout-items');
+                box.innerHTML = '';
+                let total = 0;
+
+                cart.forEach(item => {
+                    const lineTotal = item.price * item.quantity;
+                    total += lineTotal;
+                    const row = document.createElement('div');
+                    row.className = 'd-flex justify-content-between mb-2';
+                    row.innerHTML = `<span>${item.name} <small class="text-muted">x ${item.quantity}</small></span><strong>$${lineTotal.toFixed(2)}</strong>`;
+                    box.appendChild(row);
+                });
+
+                document.getElementById('checkout-total').textContent = total.toFixed(2);
+
+                const sessionEmail = localStorage.getItem('blossom_session');
+                if (sessionEmail) {
+                    document.getElementById('checkout-email').value = sessionEmail;
+                    const user = getUsers().find(u => u.email === sessionEmail);
+                    if (user && user.name) document.getElementById('checkout-name').value = user.name;
+                }
+
+                closeCartSidebar();
+                checkoutModal.show();
+            });
+
+            document.getElementById('checkout-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const name = document.getElementById('checkout-name').value.trim();
+                const email = document.getElementById('checkout-email').value.trim();
+                const phone = document.getElementById('checkout-phone').value.trim();
+                const address = document.getElementById('checkout-address').value.trim();
+
+                if (!name || !isValidEmail(email) || !phone || !address) {
+                    showAlert('Please fill out all delivery details correctly.', 'warning');
+                    return;
+                }
+
+                const orderLines = cart.map(item => `${item.name} x ${item.quantity} = $${(item.price * item.quantity).toFixed(2)}`).join('\n');
+                const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+                const payload = new FormData();
+                payload.append('order_type', 'Product Order Checkout');
+                payload.append('customer_name', name);
+                payload.append('customer_email', email);
+                payload.append('customer_phone', phone);
+                payload.append('delivery_address', address);
+                payload.append('order_items', orderLines);
+                payload.append('order_total', '$' + total.toFixed(2));
+
+                const btn = document.getElementById('confirm-order-btn');
+                btn.disabled = true;
+                btn.textContent = 'Placing Order...';
+
+                fetch('https://formspree.io/f/mvkrdpje', {
+                    method: 'POST',
+                    body: payload,
+                    headers: { 'Accept': 'application/json' }
+                }).then(res => {
+                    btn.disabled = false;
+                    btn.textContent = 'Confirm Order';
+                    if (res.ok) {
+                        checkoutModal.hide();
+                        showAlert(`Order placed successfully, ${name.split(' ')[0]}! We have emailed the details to our team.`, 'success');
                         cart = [];
                         updateCart();
-                        cartSidebar.classList.remove('open');
-                        cartOverlay.classList.remove('active');
-                    }, 2000);
+                        document.getElementById('checkout-form').reset();
+                    } else {
+                        showAlert('Could not place order. Please try again.', 'warning');
+                    }
+                }).catch(() => {
+                    btn.disabled = false;
+                    btn.textContent = 'Confirm Order';
+                    showAlert('Network error. Please check your connection and try again.', 'warning');
+                });
+            });
+
+            /* =========================================================
+               LOGIN / REGISTER MODULE
+            ========================================================= */
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const loginTabBtn = document.getElementById('loginTabBtn');
+            const registerTabBtn = document.getElementById('registerTabBtn');
+
+            function showLoginTab() {
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+                loginTabBtn.className = 'btn btn-primary w-50 me-2';
+                registerTabBtn.className = 'btn btn-outline-primary w-50';
+            }
+            function showRegisterTab() {
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'block';
+                registerTabBtn.className = 'btn btn-primary w-50';
+                loginTabBtn.className = 'btn btn-outline-primary w-50 me-2';
+            }
+            loginTabBtn.addEventListener('click', showLoginTab);
+            registerTabBtn.addEventListener('click', showRegisterTab);
+            document.getElementById('switchToRegister').addEventListener('click', function(e) { e.preventDefault(); showRegisterTab(); });
+            document.getElementById('switchToLogin').addEventListener('click', function(e) { e.preventDefault(); showLoginTab(); });
+
+            function getUsers() {
+                try { return JSON.parse(localStorage.getItem('blossom_users')) || []; }
+                catch (e) { return []; }
+            }
+            function saveUsers(users) { localStorage.setItem('blossom_users', JSON.stringify(users)); }
+            function setSession(email) {
+                if (email) localStorage.setItem('blossom_session', email);
+                else localStorage.removeItem('blossom_session');
+                updateAuthUI();
+            }
+
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('regName').value.trim();
+                const email = document.getElementById('regEmail').value.trim().toLowerCase();
+                const pw = document.getElementById('regPassword').value;
+                const pw2 = document.getElementById('regPasswordConfirm').value;
+
+                if (!name) { showAlert('Please enter your full name.', 'warning'); return; }
+                if (!isValidEmail(email)) { showAlert('Please enter a valid email.', 'warning'); return; }
+                if (pw.length < 6) { showAlert('Password must be at least 6 characters.', 'warning'); return; }
+                if (pw !== pw2) { showAlert('Passwords do not match.', 'warning'); return; }
+
+                const users = getUsers();
+                if (users.some(u => u.email === email)) {
+                    showAlert('An account with this email already exists. Please sign in.', 'warning');
+                    return;
+                }
+
+                users.push({ name, email, password: pw });
+                saveUsers(users);
+                setSession(email);
+                bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+                showAlert(`Welcome to Blossom & Petal, ${name.split(' ')[0]}!`);
+                registerForm.reset();
+            });
+
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+                const pw = document.getElementById('loginPassword').value;
+                const user = getUsers().find(u => u.email === email && u.password === pw);
+                if (!user) {
+                    showAlert('Invalid email or password.', 'warning');
+                    return;
+                }
+                setSession(user.email);
+                bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+                showAlert(`Welcome back, ${user.name.split(' ')[0]}!`);
+                loginForm.reset();
+            });
+
+            function updateAuthUI() {
+                const email = localStorage.getItem('blossom_session');
+                const nav = document.getElementById('authNavItem');
+                if (email) {
+                    const user = getUsers().find(u => u.email === email);
+                    const firstName = user ? user.name.split(' ')[0] : 'Member';
+                    nav.innerHTML = `
+                        <div class="dropdown">
+                            <button class="btn btn-outline-light rounded-pill dropdown-toggle" data-bs-toggle="dropdown">
+                                <i class="fas fa-user me-1"></i> ${firstName}
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><span class="dropdown-item-text" style="font-size:0.85rem;color:#888;">${email}</span></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="#" id="logoutBtn">Sign Out</a></li>
+                            </ul>
+                        </div>
+                    `;
+                    document.getElementById('logoutBtn').addEventListener('click', function(e) {
+                        e.preventDefault();
+                        setSession(null);
+                        showAlert('You have been signed out.', 'info');
+                    });
+                } else {
+                    nav.innerHTML = `
+                        <button class="btn btn-outline-light rounded-pill" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            <i class="fas fa-user me-1"></i> Login
+                        </button>
+                    `;
+                }
+            }
+            updateAuthUI();
+
+            /* =========================================================
+               CONTACT FORM → YOUR GMAIL (FORMSPREE)
+            ========================================================= */
+            const contactForm = document.getElementById('contact-form');
+
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('contact-name').value.trim();
+                const email = document.getElementById('contact-email').value.trim();
+                const subject = document.getElementById('contact-subject').value.trim();
+                const message = document.getElementById('contact-message').value.trim();
+                
+                let isValid = true;
+                let errorMessage = '';
+                
+                const nameRegex = /^[A-Za-z\s]+$/;
+                if (name === '') {
+                    isValid = false;
+                    errorMessage = 'Please enter your name.';
+                } else if (!nameRegex.test(name)) {
+                    isValid = false;
+                    errorMessage = 'Please enter a valid name (letters only).';
+                    document.getElementById('name-error').style.display = 'block';
+                    document.getElementById('contact-name').classList.add('is-invalid');
+                } else {
+                    document.getElementById('name-error').style.display = 'none';
+                    document.getElementById('contact-name').classList.remove('is-invalid');
+                }
+                
+                if (isValid && email === '') {
+                    isValid = false;
+                    errorMessage = 'Please enter your email address.';
+                } else if (isValid && !isValidEmail(email)) {
+                    isValid = false;
+                    errorMessage = 'Please enter a valid email address.';
+                } else if (isValid && subject === '') {
+                    isValid = false;
+                    errorMessage = 'Please enter a subject.';
+                } else if (isValid && message === '') {
+                    isValid = false;
+                    errorMessage = 'Please enter your message.';
+                }
+                
+                if (!isValid) {
+                    showAlert(errorMessage, 'warning');
+                    return;
+                }
+
+                const submitBtn = document.getElementById('contact-submit-btn');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+
+                const formData = new FormData(contactForm);
+
+                fetch(contactForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                }).then(res => {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Send Message';
+                    if (res.ok) {
+                        showAlert(`Thank you ${name}! Your message has been sent successfully. We will get back to you soon.`, 'success');
+                        contactForm.reset();
+                    } else {
+                        showAlert('Something went wrong. Please try again or email us directly.', 'warning');
+                    }
+                }).catch(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Send Message';
+                    showAlert('Network error. Please check your connection and try again.', 'warning');
+                });
+            });
+
+            document.getElementById('contact-name').addEventListener('input', function() {
+                const name = this.value.trim();
+                const nameRegex = /^[A-Za-z\s]*$/;
+                if (!nameRegex.test(name)) {
+                    this.classList.add('is-invalid');
+                    document.getElementById('name-error').style.display = 'block';
+                } else {
+                    this.classList.remove('is-invalid');
+                    document.getElementById('name-error').style.display = 'none';
                 }
             });
 
-            // Contact Form Validation and Submission
-document.getElementById('contact-form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    // Get form values
-    const name = document.getElementById('contact-name').value.trim();
-    const email = document.getElementById('contact-email').value.trim();
-    const subject = document.getElementById('contact-subject').value.trim();
-    const message = document.getElementById('contact-message').value.trim();
-    
-    // Validation
-    let isValid = true;
-    let errorMessage = '';
-    
-    // Name validation (only alphabets)
-    const nameRegex = /^[A-Za-z\s]+$/;
-    if (name === '') {
-        isValid = false;
-        errorMessage = 'Please enter your name.';
-        document.getElementById('name-error').style.display = 'none';
-    } else if (!nameRegex.test(name)) {
-        isValid = false;
-        errorMessage = 'Please enter a valid name (letters only).';
-        document.getElementById('name-error').style.display = 'block';
-        document.getElementById('contact-name').classList.add('is-invalid');
-    } else {
-        document.getElementById('name-error').style.display = 'none';
-        document.getElementById('contact-name').classList.remove('is-invalid');
-    }
-    
-    if (isValid && email === '') {
-        isValid = false;
-        errorMessage = 'Please enter your email address.';
-    } else if (isValid && !isValidEmail(email)) {
-        isValid = false;
-        errorMessage = 'Please enter a valid email address.';
-    } else if (isValid && subject === '') {
-        isValid = false;
-        errorMessage = 'Please enter a subject.';
-    } else if (isValid && message === '') {
-        isValid = false;
-        errorMessage = 'Please enter your message.';
-    }
-    
-    if (!isValid) {
-        showAlert(errorMessage, 'info');
-        return;
-    }
-    
-    // If validation passes
-    showAlert(`Thank you ${name}! Your message has been sent successfully. We will get back to you soon.`, 'success');
-    this.reset();
-});
-
-// Add real-time validation for the name field
-document.getElementById('contact-name').addEventListener('input', function() {
-    const name = this.value.trim();
-    const nameRegex = /^[A-Za-z\s]*$/; // Allow empty or alphabetic input
-    
-    if (!nameRegex.test(name)) {
-        this.classList.add('is-invalid');
-        document.getElementById('name-error').style.display = 'block';
-    } else {
-        this.classList.remove('is-invalid');
-        document.getElementById('name-error').style.display = 'none';
-    }
-});
-
-            // Hero Section Buttons
+            /* =========================================================
+               ALL BUTTONS & LINKS WIRED UP
+            ========================================================= */
             document.getElementById('shop-collection-btn').addEventListener('click', () => {
                 document.querySelector('#shop').scrollIntoView({ behavior: 'smooth' });
                 showAlert('Browsing our collection!', 'info');
@@ -1608,119 +1755,52 @@ document.getElementById('contact-name').addEventListener('input', function() {
                 document.querySelector('#about').scrollIntoView({ behavior: 'smooth' });
             });
 
-            // Footer Buttons
             document.getElementById('get-directions').addEventListener('click', () => {
-                showAlert('Opening directions to our store...', 'info');
-                // In a real application, this would open a map with directions
+                const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=123+Flower+Street+Bloomville';
+                window.open(mapsUrl, '_blank');
+                showAlert('Opening directions to our store in Google Maps...', 'info');
             });
 
             document.getElementById('back-to-top').addEventListener('click', () => {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             });
 
-            // Footer Links
             document.querySelectorAll('.footer-link').forEach(link => {
                 link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const page = this.getAttribute('data-page');
-                    showAlert(`Loading ${page}...`, 'info');
-                    // In a real application, this would navigate to the respective page
+                    const href = this.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) target.scrollIntoView({ behavior: 'smooth' });
+                    }
                 });
             });
 
-            // Social Media Links
-            document.querySelectorAll('.social-link').forEach(link => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const platform = this.getAttribute('data-platform');
-                    showAlert(`Opening our ${platform} page...`, 'info');
-                    // In a real application, this would open the social media page
-                });
-            });
-
-            // Navbar background change on scroll
             window.addEventListener('scroll', function() {
                 if (window.scrollY > 50) {
                     document.querySelector('.navbar').classList.add('scrolled');
                 } else {
                     document.querySelector('.navbar').classList.remove('scrolled');
                 }
+                const topBtn = document.getElementById('scrollToTopBtn');
+                if (window.pageYOffset > 300) topBtn.classList.add('show');
+                else topBtn.classList.remove('show');
             });
-            
-            // Smooth scrolling for navigation links
+
+            document.getElementById('scrollToTopBtn').addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    document.querySelector(this.getAttribute('href')).scrollIntoView({
-                        behavior: 'smooth'
-                    });
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
                 });
             });
         });
     </script>
-    </script>
-<!-- Add this button to your HTML, just before the closing </body> tag -->
-<button id="scrollToTopBtn" class="scroll-to-top-btn">
-    <i class="fas fa-chevron-up"></i>
-</button>
-
-<style>
-    .scroll-to-top-btn {
-        position: fixed;
-        bottom: 30px;
-        right: 30px;
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        /* background: linear-gradient(45deg, var(--cosmic-purple), var(--nebula-blue)); */
-        border: none;
-        color: rgb(0, 0, 0);
-        font-size: 1.2rem;
-        cursor: pointer;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
-        transition: all 0.3s ease;
-        z-index: 1000;
-        opacity: 0;
-        visibility: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    
-    .scroll-to-top-btn:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(250, 250, 250, 0.7);
-        background: linear-gradient(45deg, var(--nebula-blue), var(--comet));
-    }
-    
-    .scroll-to-top-btn.show {
-        opacity: 1;
-        visibility: visible;
-    }
-    
-    .scroll-to-top-btn:active {
-        transform: translateY(-1px);
-    }
-</style>
-
-<script>
-    // Scroll to top button functionality
-    const scrollToTopBtn = document.getElementById('scrollToTopBtn');
-    
-    window.addEventListener('scroll', function() {
-        if (window.pageYOffset > 300) {
-            scrollToTopBtn.classList.add('show');
-        } else {
-            scrollToTopBtn.classList.remove('show');
-        }
-    });
-    
-    scrollToTopBtn.addEventListener('click', function() {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    });
-</script>
 </body>
 </html>
