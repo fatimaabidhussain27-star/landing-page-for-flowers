@@ -47,6 +47,7 @@
             height: 100%;
             object-fit: cover;
             z-index: 0;
+            filter: brightness(0.9) saturate(1.08);
         }
         .section-bg-overlay {
             position: absolute;
@@ -61,29 +62,34 @@
             z-index: 2;
         }
 
-        /* Light, non-blocking overlays so video is visible and text is readable */
+        /* Floral Shop Theme Overlays (balanced so video + text look great) */
         .hero-overlay {
-            background: linear-gradient(135deg, rgba(11,43,38,0.35), rgba(225,29,116,0.2));
+            background: linear-gradient(135deg, rgba(11, 43, 38, 0.55), rgba(225, 29, 116, 0.35));
         }
         .shop-overlay {
-            background: rgba(255, 251, 247, 0.35);
+            background: linear-gradient(135deg, rgba(255, 248, 244, 0.72), rgba(255, 228, 239, 0.72));
+            backdrop-filter: blur(3px);
         }
         .about-overlay {
-            background: linear-gradient(135deg, rgba(244,251,249,0.35), rgba(255,228,239,0.35));
+            background: linear-gradient(135deg, rgba(255, 248, 244, 0.74), rgba(255, 228, 239, 0.72));
+            backdrop-filter: blur(3px);
         }
         .services-overlay {
-            background: rgba(255, 251, 247, 0.38);
+            background: linear-gradient(135deg, rgba(255, 248, 244, 0.74), rgba(243, 212, 220, 0.72));
+            backdrop-filter: blur(3px);
         }
         .testimonials-overlay {
-            background: linear-gradient(135deg, rgba(244,251,249,0.35), rgba(255,228,239,0.35));
+            background: linear-gradient(135deg, rgba(255, 248, 244, 0.76), rgba(255, 228, 239, 0.74));
+            backdrop-filter: blur(3px);
         }
         .contact-overlay {
-            background: linear-gradient(135deg, rgba(11,43,38,0.45), rgba(42,20,56,0.4));
+            background: linear-gradient(135deg, rgba(11, 43, 38, 0.72), rgba(138, 43, 100, 0.62));
+            backdrop-filter: blur(2px);
         }
         
         /* Navbar */
         .navbar {
-            background: linear-gradient(135deg, rgba(11,43,38,0.9), rgba(18,69,61,0.85));
+            background: linear-gradient(135deg, rgba(11,43,38,0.92), rgba(18,69,61,0.88));
             backdrop-filter: blur(12px);
             transition: all 0.3s ease;
             padding: 14px 0;
@@ -185,7 +191,7 @@
         .hero-section .btn-outline-primary {
             color: #fff;
             border-color: var(--gold-soft);
-            background: rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.12);
             backdrop-filter: blur(5px);
         }
 
@@ -223,12 +229,12 @@
             margin-bottom: 30px;
             height: 100%;
             background: #fff;
-            box-shadow: 0 8px 25px rgba(11, 43, 38, 0.06);
+            box-shadow: 0 8px 25px rgba(11, 43, 38, 0.08);
         }
         
         .card:hover {
             transform: translateY(-12px);
-            box-shadow: 0 22px 45px rgba(225, 29, 116, 0.16);
+            box-shadow: 0 22px 45px rgba(225, 29, 116, 0.18);
             border-color: var(--rose-soft);
         }
         
@@ -664,7 +670,6 @@
                         <button class="btn btn-outline-primary w-50" id="registerTabBtn">Create Account</button>
                     </div>
 
-                    <!-- Login Form -->
                     <form id="loginForm" novalidate>
                         <div class="mb-3">
                             <input type="email" class="form-control" id="loginEmail" placeholder="Email address" required>
@@ -676,7 +681,6 @@
                         <p class="text-center mt-3 mb-0" style="color:var(--text-muted);">New here? <a href="#" id="switchToRegister" style="color: var(--rose-vibrant); font-weight:700;">Create an account</a></p>
                     </form>
 
-                    <!-- Register Form -->
                     <form id="registerForm" style="display:none;" novalidate>
                         <div class="mb-3">
                             <input type="text" class="form-control" id="regName" placeholder="Full name" required>
@@ -731,10 +735,10 @@
         </div>
     </div>
 
-    <!-- Hero Section with Video Background -->
+    <!-- Hero Section -->
     <section class="hero-section video-bg-section" id="home">
         <video class="section-bg-video" autoplay muted loop playsinline>
-            <source src="Video 1 (1).mp4" type="video/mp4">
+            <source src="video.mp4" type="video/mp4">
         </video>
         <div class="section-bg-overlay hero-overlay"></div>
 
@@ -750,17 +754,14 @@
                         <button class="btn btn-outline-primary" id="learn-more-btn">Learn More</button>
                     </div>
                 </div>
-                <!-- <div class="col-lg-6 text-center floating">
-                    <img src="BANER.png" alt="Beautiful Flower Bouquet" class="img-fluid rounded-circle shadow" style="max-height: 480px; border: 5px solid var(--gold-luxury);">
-                </div> -->
             </div>
         </div>
     </section>
 
-    <!-- Shop Section with Video Background -->
+    <!-- Shop Section -->
     <section class="py-5 video-bg-section" id="shop">
         <video class="section-bg-video" autoplay muted loop playsinline>
-            <source src="Video 1 (1).mp4" type="video/mp4">
+            <source src="video.mp4" type="video/mp4">
         </video>
         <div class="section-bg-overlay shop-overlay"></div>
 
@@ -895,7 +896,7 @@
                                 <input type="number" class="quantity-input" value="1" min="1" data-product="Birthday Bouquet With Gifts">
                                 <button class="quantity-btn plus" data-product="Birthday Bouquet With Gifts">+</button>
                             </div>
-                            <button class="btn btn-outline-primary add-to-cart" data-product="Birthday Bouquet With Gifts" data-price="39.99" data-image="Birthday Bouquet With Gifts.jfif">Add to Cart</button>
+                            <button class="btn btn-outline-primary add-to-cart" data-product="Birthday Bouquet With Gifts" data-price="39.99" data-image="b1 (1).png">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -1058,10 +1059,10 @@
         <button class="btn btn-outline-primary w-100 mt-2" id="continue-shopping" style="display: none;">Continue Shopping</button>
     </div>
 
-    <!-- About Section with Video Background -->
+    <!-- About Section -->
     <section class="about-section video-bg-section" id="about">
         <video class="section-bg-video" autoplay muted loop playsinline>
-            <source src="Video 1 (1).mp4" type="video/mp4">
+            <source src="video.mp4" type="video/mp4">
         </video>
         <div class="section-bg-overlay about-overlay"></div>
 
@@ -1080,10 +1081,10 @@
         </div>
     </section>
 
-    <!-- Services Section with Video Background -->
+    <!-- Services Section -->
     <section class="services-section video-bg-section" id="services">
         <video class="section-bg-video" autoplay muted loop playsinline>
-            <source src="Video 1 (1).mp4" type="video/mp4">
+            <source src="video.mp4" type="video/mp4">
         </video>
         <div class="section-bg-overlay services-overlay"></div>
 
@@ -1136,10 +1137,10 @@
         </div>
     </section>
 
-    <!-- Testimonials with Video Background -->
+    <!-- Testimonials -->
     <section class="py-5 video-bg-section" style="border-radius: 50px; margin: 40px 0; border-top: 3px solid var(--gold-luxury); border-bottom: 3px solid var(--rose-soft);">
         <video class="section-bg-video" autoplay muted loop playsinline>
-            <source src="Video 1 (1).mp4" type="video/mp4">
+            <source src="video.mp4" type="video/mp4">
         </video>
         <div class="section-bg-overlay testimonials-overlay"></div>
 
@@ -1171,10 +1172,10 @@
         </div>
     </section>
 
-    <!-- Contact Section with Video Background -->
+    <!-- Contact Section -->
     <section class="contact-section video-bg-section" id="contact">
         <video class="section-bg-video" autoplay muted loop playsinline>
-            <source src="Video 1 (1).mp4" type="video/mp4">
+            <source src="video.mp4" type="video/mp4">
         </video>
         <div class="section-bg-overlay contact-overlay"></div>
 
@@ -1461,9 +1462,6 @@
                 }
             }
 
-            /* =========================================================
-               CHECKOUT MODAL FLOW
-            ========================================================= */
             checkoutBtn.addEventListener('click', () => {
                 if (!requireLogin('checkout')) return;
                 if (cart.length === 0) return;
@@ -1546,9 +1544,6 @@
                 });
             });
 
-            /* =========================================================
-               LOGIN / REGISTER MODULE
-            ========================================================= */
             const loginForm = document.getElementById('loginForm');
             const registerForm = document.getElementById('registerForm');
             const loginTabBtn = document.getElementById('loginTabBtn');
@@ -1656,9 +1651,6 @@
             }
             updateAuthUI();
 
-            /* =========================================================
-               CONTACT FORM → YOUR GMAIL (FORMSPREE)
-            ========================================================= */
             const contactForm = document.getElementById('contact-form');
 
             contactForm.addEventListener('submit', function(e) {
@@ -1743,9 +1735,6 @@
                 }
             });
 
-            /* =========================================================
-               ALL BUTTONS & LINKS WIRED UP
-            ========================================================= */
             document.getElementById('shop-collection-btn').addEventListener('click', () => {
                 document.querySelector('#shop').scrollIntoView({ behavior: 'smooth' });
                 showAlert('Browsing our collection!', 'info');
